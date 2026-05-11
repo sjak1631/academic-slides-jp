@@ -1,0 +1,219 @@
+\documentclass[aspectratio=169]{beamer}
+
+% ---------- 日本語 ----------
+\usepackage{luatexja-preset}
+
+% ---------- テーマ ----------
+\usetheme{moloch}
+
+% ---------- スライド番号 ----------
+\setbeamertemplate{footline}[frame number]
+
+% ---------- 数学 ----------
+\usepackage{amsmath, amsthm, amssymb}
+
+% 定理環境（日本語名）
+\newtheorem{theorem_ja}{定理}
+\newtheorem{lemma_ja}[theorem_ja]{補題}
+\newtheorem{proposition_ja}[theorem_ja]{命題}
+\newtheorem{corollary_ja}[theorem_ja]{系}
+\newtheorem{definition_ja}[theorem_ja]{定義}
+\newtheorem{assumption_ja}[theorem_ja]{仮定}
+\newtheorem{remark_ja}[theorem_ja]{注意}
+
+% ---------- アルゴリズム ----------
+\usepackage{algorithm, algpseudocode}
+\renewcommand{\algorithmiccomment}[1]{\hfill\(\triangleright\) #1}
+
+% ---------- コード（構文ハイライト）----------
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  numbers=left,
+  numberstyle=\tiny,
+  frame=single,
+  breaklines=true,
+}
+
+% ---------- 図表 ----------
+\usepackage{graphicx, booktabs, multirow}
+\usepackage{subcaption}
+
+% ---------- 参考文献 ----------
+\usepackage[style=authoryear, maxcitenames=2, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+% ---------- メタ情報 ----------
+\title{発表タイトル}
+\subtitle{会議名・ワークショップ名}
+\author{氏名 \and 共著者}
+\institute{所属機関}
+\date{\today}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ---- タイトルスライド ----
+\begin{frame}[plain]
+  \vspace*{-2em}
+  \titlepage
+\end{frame}
+
+% ---- 目次 ----
+\begin{frame}{目次}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{はじめに}
+% ============================================================
+
+\begin{frame}{研究背景と動機}
+  \begin{itemize}
+    \item 問題設定：\alert{ここに強調したい課題を書く}
+    \item 既存手法の課題
+          \begin{itemize}
+            \item 課題 A
+            \item 課題 B
+          \end{itemize}
+    \item 本研究のアプローチ
+  \end{itemize}
+
+  \vspace{0.8em}
+  \begin{block}{本研究の貢献}
+    \begin{enumerate}
+      \item 貢献 1
+      \item 貢献 2
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{手法}
+% ============================================================
+
+\begin{frame}{提案手法の概要}
+  \framesubtitle{モデルアーキテクチャ}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item ポイント 1
+        \item ポイント 2
+        \item ポイント 3
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      % \includegraphics[width=\linewidth]{figure.png}
+      \centering
+      \textit{[図をここに挿入]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{定理・補題の例}
+  \begin{definition_ja}
+    入力空間 $\mathcal{X}$、出力空間 $\mathcal{Y}$ に対し、
+    仮説クラス $\mathcal{H} \subset \mathcal{Y}^{\mathcal{X}}$ を……と定義する。
+  \end{definition_ja}
+
+  \begin{theorem_ja}
+    任意の $\delta > 0$ に対し、確率 $1-\delta$ 以上で
+    \[
+      R(h) \leq \hat{R}(h) + \sqrt{\frac{\log|\mathcal{H}| + \log(1/\delta)}{2n}}
+    \]
+    が成立する。
+  \end{theorem_ja}
+
+  \begin{proof}
+    Hoeffding の不等式と Union bound を用いる。（省略）
+  \end{proof}
+\end{frame}
+
+\begin{frame}{数式の例}
+  目的関数：
+  \begin{align}
+    \mathcal{L}(\theta) & = \mathbb{E}_{(x,y)\sim p_{\mathrm{data}}}
+    \left[ \ell\!\left(f_\theta(x),\, y\right) \right]
+    + \lambda \|\theta\|_2^2
+  \end{align}
+
+  更新則（確率的勾配降下法）：
+  \[
+    \theta_{t+1} \leftarrow \theta_t - \eta \nabla_\theta \mathcal{L}(\theta_t)
+  \]
+\end{frame}
+
+\begin{frame}[fragile]{コードの例}
+  \begin{lstlisting}[language=Python, caption={損失関数の実装例}]
+import torch
+import torch.nn as nn
+
+criterion = nn.CrossEntropyLoss()
+
+def train_step(model, optimizer, x, y):
+    optimizer.zero_grad()
+    loss = criterion(model(x), y)
+    loss.backward()
+    optimizer.step()
+    return loss.item()
+  \end{lstlisting}
+\end{frame}
+
+% ============================================================
+\section{実験}
+% ============================================================
+
+\begin{frame}{実験設定}
+  \begin{itemize}
+    \item データセット：CIFAR-10 / ImageNet
+    \item ベースライン：ResNet-50, ViT-B/16
+    \item 評価指標：Top-1 Accuracy, FLOPs
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{実験結果}
+  \begin{table}
+    \centering
+    \caption{主要ベースラインとの比較}
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{手法}                      & \textbf{Top-1 Acc.\ (\%)} & \textbf{FLOPs (G)} \\
+      \midrule
+      ResNet-50 \cite{He2016}          & 76.1                      & 4.1                \\
+      ViT-B/16  \cite{Dosovitskiy2020} & 81.8                      & 17.6               \\
+      提案手法（本研究）                        & \textbf{83.2}             & \textbf{9.3}       \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ============================================================
+\section{まとめ}
+% ============================================================
+
+\begin{frame}{まとめと今後の課題}
+  \begin{block}{まとめ}
+    \begin{itemize}
+      \item ○○ を提案し、△△ を達成した
+      \item 理論的保証として定理 1 を示した
+    \end{itemize}
+  \end{block}
+
+  \begin{alertblock}{限界と今後の課題}
+    \begin{itemize}
+      \item 大規模データへの拡張
+      \item 計算コストの削減
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+% ---- 参考文献 ----
+\begin{frame}[allowframebreaks]{参考文献}
+  \printbibliography
+\end{frame}
+
+\end{document}
